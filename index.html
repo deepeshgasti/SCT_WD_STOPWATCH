@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch Web Application</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+
+      
+      background: url('https://png.pngtree.com/thumb_back/fh260/background/20250205/pngtree-interactive-display-stopwatch-in-full-view-floating-space-image_16898049.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .container {
+      background: #86cef0;   
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      color: #333;
+      box-shadow: 0 8px 20px rgba(255, 0, 0, 0.7); 
+      width: 320px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 1.5em;
+      color: #e74c3c; 
+    }
+
+    .stopwatch {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      background: rgba(0, 0, 0, 0.05);
+      padding: 10px;
+      border-radius: 8px;
+      color: #000;
+    }
+
+    .buttons button {
+      padding: 10px 18px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      background: #e74c3c;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buttons button:hover {
+      background: #c0392b;
+    }
+
+    .laps {
+      margin-top: 20px;
+      max-height: 150px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.05);
+      padding: 10px;
+      border-radius: 8px;
+      color: #000;
+    }
+
+    .lap {
+      padding: 5px;
+      border-bottom: 10px solid rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⏱ Stopwatch</h1>
+    <div class="stopwatch" id="display">00:00:00</div>
+    
+    <div class="buttons">
+      <button onclick="start()">Start</button>
+      <button onclick="pause()">Pause</button>
+      <button onclick="reset()">Reset</button>
+      <button onclick="lap()">Lap</button>
+    </div>
+  
+    <div class="laps" id="laps"></div>
+  </div>
+
+  <script>
+    let timer;
+    let isRunning = false;
+    let seconds = 0, minutes = 0, hours = 0;
+
+    function updateDisplay() {
+      let h = String(hours).padStart(2, '0');
+      let m = String(minutes).padStart(2, '0');
+      let s = String(seconds).padStart(2, '0');
+      document.getElementById("display").textContent = `${h}:${m}:${s}`;
+    }
+
+    function start() {
+      if (!isRunning) {
+        isRunning = true;
+        timer = setInterval(() => {
+          seconds++;
+          if (seconds === 60) {
+            seconds = 0;
+            minutes++;
+          }
+          if (minutes === 60) {
+            minutes = 0;
+            hours++;
+          }
+          updateDisplay();
+        }, 1000);
+      }
+    }
+
+    function pause() {
+      clearInterval(timer);
+      isRunning = false;
+    }
+
+    function reset() {
+      clearInterval(timer);
+      isRunning = false;
+      seconds = 0;
+      minutes = 0;
+      hours = 0;
+      updateDisplay();
+      document.getElementById("laps").innerHTML = "";
+    }
+
+    function lap() {
+      if (isRunning) {
+        let lapTime = document.getElementById("display").textContent;
+        let lapDiv = document.createElement("div");
+        lapDiv.className = "lap";
+        lapDiv.textContent = `Lap: ${lapTime}`;
+        document.getElementById("laps").appendChild(lapDiv);
+      }
+    }
+
+    updateDisplay();
+  </script>
+</body>
+</html>
